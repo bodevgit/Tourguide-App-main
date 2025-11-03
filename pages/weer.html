@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-translate="weather">Weer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Import CSS Icons -->
+    <script src="https://kit.fontawesome.com/24996a8ebc.js" crossorigin="anonymous"></script>
+    <!-- Import Custom CSS-->
+    <link rel="stylesheet" type="text/css" href="../css/weer.css?v=3">
+    
+    <!-- PWA Manifest -->
+    <link rel="manifest" href="../manifest.json">
+    
+    <!-- Theme colors -->
+    <meta name="theme-color" content="#3A2F6B">
+    <meta name="msapplication-TileColor" content="#3A2F6B">
+    
+    <!-- Apple specific meta tags -->
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Tourguide">
+    <link rel="apple-touch-icon" href="../icons/icon-192x192.png">
+    <link rel="apple-touch-icon" sizes="192x192" href="../icons/icon-192x192.png">
+    
+    <!-- Additional PWA meta tags -->
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="application-name" content="Tourguide">
+    <meta name="msapplication-starturl" content="/">
+    <meta name="msapplication-config" content="browserconfig.xml">
+</head>
+<body>
+
+    <div class="container">
+        <div class="header">
+            <a href="settings.html" class="back-button">
+                <i class="fa-solid fa-arrow-left"></i>
+            </a>
+            <div class="header-title">
+                <h1 data-translate="weather">Weer</h1>
+            </div>
+            <div class="refresh-button" onclick="refreshWeather()">
+                <i class="fa-solid fa-rotate-right"></i>
+            </div>
+        </div>
+
+        <div class="weather-container">
+            <div class="loading" id="loading">
+                <i class="fa-solid fa-spinner fa-spin"></i>
+                <p>Weergegevens laden...</p>
+            </div>
+
+            <div class="weather-content" id="weatherContent" style="display: none;">
+                <div class="current-weather">
+                    <div class="location">
+                        <i class="fa-solid fa-location-dot"></i>
+                        <span id="locationName">Rotterdam</span>
+                    </div>
+                    
+                    <div class="main-weather">
+                        <div class="temperature">
+                            <span id="currentTemp">--</span>°C
+                        </div>
+                        <div class="weather-icon">
+                            <i id="weatherIcon" class="fa-solid fa-sun"></i>
+                        </div>
+                    </div>
+                    
+                    <div class="weather-description">
+                        <span id="weatherDescription">Laden...</span>
+                    </div>
+                </div>
+
+                <div class="weather-details">
+                    <div class="detail-item">
+                        <i class="fa-solid fa-eye"></i>
+                        <span class="detail-label">Zicht</span>
+                        <span class="detail-value" id="visibility">-- km</span>
+                    </div>
+                    
+                    <div class="detail-item">
+                        <i class="fa-solid fa-droplet"></i>
+                        <span class="detail-label">Luchtvochtigheid</span>
+                        <span class="detail-value" id="humidity">--%</span>
+                    </div>
+                    
+                    <div class="detail-item">
+                        <i class="fa-solid fa-wind"></i>
+                        <span class="detail-label">Wind</span>
+                        <span class="detail-value" id="windSpeed">-- km/h</span>
+                    </div>
+                    
+                    <div class="detail-item">
+                        <i class="fa-solid fa-gauge"></i>
+                        <span class="detail-label">Luchtdruk</span>
+                        <span class="detail-value" id="pressure">-- hPa</span>
+                    </div>
+                    
+                    <div class="detail-item">
+                        <i class="fa-solid fa-thermometer-half"></i>
+                        <span class="detail-label">Gevoelstemperatuur</span>
+                        <span class="detail-value" id="feelsLike">--°C</span>
+                    </div>
+                    
+                    <div class="detail-item">
+                        <i class="fa-solid fa-sun"></i>
+                        <span class="detail-label">UV Index</span>
+                        <span class="detail-value" id="uvIndex">--</span>
+                    </div>
+                </div>
+
+                <div class="hourly-forecast">
+                    <h3>Uurlijkse voorspelling</h3>
+                    <div class="hourly-container" id="hourlyContainer">
+                        <!-- Hourly forecast items will be inserted here -->
+                    </div>
+                </div>
+            </div>
+
+            <div class="error-message" id="errorMessage" style="display: none;">
+                <i class="fa-solid fa-exclamation-triangle"></i>
+                <p>Er is een fout opgetreden bij het laden van de weergegevens.</p>
+                <button onclick="refreshWeather()" class="retry-button">Opnieuw proberen</button>
+            </div>
+        </div>
+    </div>
+
+    <nav class="navbar">
+        <a href="index.html" class="navbar-item">
+            <i class="fa-solid fa-house"></i>
+        </a>
+        <a href="Wandeltochten/wandeltochtenLijst.html" class="navbar-item">
+            <i class="fa-solid fa-person-walking"></i>
+        </a>
+        <a href="profiel.html" class="navbar-item">
+            <i class="fa-regular fa-circle-user"></i>
+        </a>
+        <a href="settings.html" class="navbar-item">
+            <i class="fa-solid fa-gear"></i>
+        </a>
+    </nav>
+    
+    <!-- Import language script -->
+    <script src="../language/language.js"></script>
+
+    <!-- Import weather script -->
+    <script src="../js/weather.js"></script>
+
+    <!-- Import your script -->
+    <script type="module" src="../js/app.js"></script>
+
+    <!-- Import your Service Worker -->
+    <script src="../js/script.js"></script>
+</body>
+</html>

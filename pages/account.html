@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Account</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://kit.fontawesome.com/24996a8ebc.js" crossorigin="anonymous"></script>
+    <link rel="stylesheet" type="text/css" href="../css/settings.css">
+    <style>
+        .section { padding: 12px 0; border-top: 1px solid var(--light-grey); }
+        .section:first-of-type { border-top: none; }
+        .section-title { font-size: 1.2em; font-weight: 600; margin-bottom: 8px; }
+        .input-group { margin-bottom: 12px; }
+        .input-group label { display:block; font-weight:500; margin-bottom:6px; }
+        .input-group input { width:100%; padding:10px 2px; border:none; border-bottom:2px solid var(--light-grey); border-radius:0; background:transparent; font-family:'Poppins',sans-serif; }
+        .input-group input:focus { outline:none; border-bottom-color: var(--purple); }
+        .actions { display:flex; gap:10px; flex-wrap:wrap; }
+        .btn { background-color: var(--purple); color: var(--white); border:none; padding:10px 16px; border-radius:10px; cursor:pointer; font-family:'Poppins',sans-serif; }
+        .btn.secondary { background-color:#eee; color:#333; }
+        .btn.danger { background-color:#d9534f; }
+        .info-row { display:flex; justify-content:space-between; align-items:center; margin-bottom:6px; }
+        .info-row span { color:#fff; opacity:0.9; }
+        .message { margin-top:8px; font-size:0.9em; }
+        .collapse { display: none; }
+        .collapse.show { display: block; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="logo">
+                <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><line x1='6' y1='10' x2='6' y2='19'></line><line x1='12' y1='6' x2='12' y2='19'></line><line x1='18' y1='14' x2='18' y2='19'></line></svg>" alt="Logo" style="width: 30px; height: 30px;">
+            </div>
+            <div class="user-info">
+                <h1>Account</h1>
+                <p>Beheer je accountinstellingen</p>
+            </div>
+            <a href="profiel.html"><div class="profile-pic">
+                <i class="fa-regular fa-circle-user" style="color: #ffffff;"></i>
+            </div></a>
+        </div>
+
+        <div class="section" style="border-top:none;">
+            <div class="info-row"><strong>Naam</strong> <span id="displayName">-</span></div>
+            <div class="info-row"><strong>Email</strong> <span id="email">-</span></div>
+        </div>
+
+        <a href="#" class="menu-item" id="toggleName">
+            <i class="fa-solid fa-user-pen"></i>
+            <span class="menu-text">Naam wijzigen</span>
+            <i class="fa-solid fa-arrow-right"></i>
+        </a>
+        <div class="section collapse" id="nameSection">
+            <form id="nameForm">
+                <div class="input-group">
+                    <label for="newName">Nieuwe naam</label>
+                    <input type="text" id="newName" required>
+                </div>
+                <div class="actions">
+                    <button type="submit" class="btn">Opslaan</button>
+                </div>
+                <div id="nameMessage" class="message"></div>
+            </form>
+        </div>
+
+        <a href="#" class="menu-item" id="toggleEmail">
+            <i class="fa-solid fa-envelope"></i>
+            <span class="menu-text">Email wijzigen</span>
+            <i class="fa-solid fa-arrow-right"></i>
+        </a>
+        <div class="section collapse" id="emailSection">
+            <form id="emailForm">
+                <div class="input-group">
+                    <label for="newEmail">Nieuw emailadres</label>
+                    <input type="email" id="newEmail" required>
+                </div>
+                <div class="input-group">
+                    <label for="currentPassword">Huidig wachtwoord (verificatie)</label>
+                    <input type="password" id="currentPassword" required>
+                </div>
+                <div class="actions">
+                    <button type="submit" class="btn">Email updaten</button>
+                </div>
+                <div id="emailMessage" class="message"></div>
+            </form>
+        </div>
+
+        <a href="#" class="menu-item" id="resetPasswordItem" style="display:none;">
+            <i class="fa-solid fa-key"></i>
+            <span class="menu-text">Wachtwoord reset email</span>
+            <i class="fa-solid fa-arrow-right"></i>
+        </a>
+        <div class="section collapse" id="passwordSection" style="display:none;">
+            <div class="actions">
+                <button id="resetPasswordBtn" class="btn secondary">Stuur reset-email</button>
+            </div>
+            <div id="passwordMessage" class="message"></div>
+        </div>
+
+        <a href="#" class="menu-item" id="logoutItem">
+            <i class="fa-solid fa-right-from-bracket"></i>
+            <span class="menu-text">Uitloggen</span>
+            <i class="fa-solid fa-arrow-right"></i>
+        </a>
+        <div class="section collapse" id="logoutSection">
+            <div class="actions">
+                <button id="logoutBtn" class="btn danger"><i class="fa-solid fa-right-from-bracket"></i> Bevestig uitloggen</button>
+            </div>
+        </div>
+    </div>
+
+    <nav class="navbar">
+        <a href="index.html" class="navbar-item">
+            <i class="fa-solid fa-house"></i>
+        </a>
+        <a href="Wandeltochten/wandeltochtenLijst.html" class="navbar-item">
+            <i class="fa-solid fa-person-walking"></i>
+        </a>
+        <a href="profiel.html" class="navbar-item">
+            <i class="fa-regular fa-circle-user"></i>
+        </a>
+        <a href="settings.html" class="navbar-item">
+            <i class="fa-solid fa-gear"></i>
+        </a>
+    </nav>
+
+    <script src="../language/language.js"></script>
+    <script type="module">
+        import { auth, db } from '../js/firebase-config.js';
+        import { onAuthStateChanged, updateProfile, updateEmail, sendPasswordResetEmail, EmailAuthProvider, reauthenticateWithCredential, signOut } from 'https://www.gstatic.com/firebasejs/12.3.0/firebase-auth.js';
+        import { doc, setDoc } from 'https://www.gstatic.com/firebasejs/12.3.0/firebase-firestore.js';
+
+        function getBasePrefix() {
+            const isGithubPages = location.hostname.endsWith('github.io');
+            if (!isGithubPages) return '/';
+            const firstSegment = location.pathname.split('/').filter(Boolean)[0];
+            return `/${firstSegment}/`;
+        }
+
+        function navigateTo(path) {
+            const base = getBasePrefix();
+            const normalized = path.startsWith('/') ? path.slice(1) : path;
+            window.location.href = base + normalized;
+        }
+
+        const displayNameEl = document.getElementById('displayName');
+        const emailEl = document.getElementById('email');
+        const nameForm = document.getElementById('nameForm');
+        const emailForm = document.getElementById('emailForm');
+        const nameMessage = document.getElementById('nameMessage');
+        const emailMessage = document.getElementById('emailMessage');
+        const passwordMessage = document.getElementById('passwordMessage');
+        const toggleName = document.getElementById('toggleName');
+        const toggleEmail = document.getElementById('toggleEmail');
+        const nameSection = document.getElementById('nameSection');
+        const emailSection = document.getElementById('emailSection');
+        const resetPasswordItem = document.getElementById('resetPasswordItem');
+        const logoutItem = document.getElementById('logoutItem');
+        const passwordSection = document.getElementById('passwordSection');
+        const logoutSection = document.getElementById('logoutSection');
+        const resetPasswordBtn = document.getElementById('resetPasswordBtn');
+        const logoutBtn = document.getElementById('logoutBtn');
+
+        function showMessage(el, msg, isError=false) {
+            el.textContent = msg;
+            el.style.color = isError ? '#d9534f' : '#2d8a34';
+        }
+
+        onAuthStateChanged(auth, (user) => {
+            if (!user) {
+                navigateTo('pages/login.html');
+                return;
+            }
+            displayNameEl.textContent = user.displayName || '-';
+            emailEl.textContent = user.email || '-';
+        });
+
+        nameForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const user = auth.currentUser;
+            if (!user) return;
+            const newName = (document.getElementById('newName').value || '').trim();
+            if (!newName) { showMessage(nameMessage, 'Voer een geldige naam in', true); return; }
+            try {
+                await updateProfile(user, { displayName: newName });
+                await setDoc(doc(db, 'users', user.uid), { name: newName }, { merge: true });
+                displayNameEl.textContent = newName;
+                showMessage(nameMessage, 'Naam succesvol bijgewerkt');
+            } catch (err) {
+                console.error(err);
+                showMessage(nameMessage, 'Bijwerken mislukt: ' + (err.code || err.message), true);
+            }
+        });
+
+        emailForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const user = auth.currentUser;
+            if (!user) return;
+            const newEmail = (document.getElementById('newEmail').value || '').trim();
+            const currentPassword = document.getElementById('currentPassword').value;
+            if (!newEmail) { showMessage(emailMessage, 'Voer een geldig emailadres in', true); return; }
+            try {
+                const credential = EmailAuthProvider.credential(user.email, currentPassword);
+                await reauthenticateWithCredential(user, credential);
+                await updateEmail(user, newEmail);
+                await setDoc(doc(db, 'users', user.uid), { email: newEmail }, { merge: true });
+                emailEl.textContent = newEmail;
+                showMessage(emailMessage, 'Email succesvol bijgewerkt');
+            } catch (err) {
+                console.error(err);
+                let msg = 'Bijwerken mislukt';
+                if (err.code === 'auth/wrong-password') msg = 'Onjuist wachtwoord';
+                else if (err.code === 'auth/invalid-email') msg = 'Ongeldig emailadres';
+                else if (err.code === 'auth/email-already-in-use') msg = 'Email al in gebruik';
+                else if (err.code === 'auth/requires-recent-login') msg = 'Verifieer opnieuw en probeer het opnieuw';
+                showMessage(emailMessage, msg + (err.code ? ` (${err.code})` : ''), true);
+            }
+        });
+
+        resetPasswordItem.addEventListener('click', (e) => { e.preventDefault(); toggle(passwordSection); });
+        resetPasswordBtn.addEventListener('click', async () => {
+            const user = auth.currentUser;
+            if (!user || !user.email) { showMessage(passwordMessage, 'Geen email gevonden voor reset', true); return; }
+            try {
+                await sendPasswordResetEmail(auth, user.email);
+                showMessage(passwordMessage, 'Reset-email verzonden naar ' + user.email);
+            } catch (err) {
+                console.error(err);
+                showMessage(passwordMessage, 'Verzenden mislukt: ' + (err.code || err.message), true);
+            }
+        });
+
+        logoutItem.addEventListener('click', (e) => { e.preventDefault(); toggle(logoutSection); });
+        logoutBtn.addEventListener('click', async () => {
+            try {
+                await signOut(auth);
+                navigateTo('pages/login.html');
+            } catch (err) {
+                console.error(err);
+                alert('Uitloggen mislukt');
+            }
+        });
+
+        function toggle(el) {
+            el.classList.toggle('show');
+        }
+
+        toggleName.addEventListener('click', (e) => { e.preventDefault(); toggle(nameSection); });
+        toggleEmail.addEventListener('click', (e) => { e.preventDefault(); toggle(emailSection); });
+    </script>
+</body>
+</html>

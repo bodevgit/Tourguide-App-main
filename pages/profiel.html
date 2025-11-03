@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-translate="profile">Profiel</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Import CSS Icons -->
+    <script src="https://kit.fontawesome.com/24996a8ebc.js" crossorigin="anonymous"></script>
+    <!-- Import Custom CSS-->
+    <link rel="stylesheet" type="text/css" href="../css/profiel.css">
+    
+    <!-- PWA Manifest -->
+    <link rel="manifest" href="../manifest.json">
+    
+    <!-- Theme colors -->
+    <meta name="theme-color" content="#3A2F6B">
+    <meta name="msapplication-TileColor" content="#3A2F6B">
+    
+    <!-- Apple specific meta tags -->
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Tourguide">
+    <link rel="apple-touch-icon" href="../icons/icon-192x192.png">
+    <link rel="apple-touch-icon" sizes="192x192" href="../icons/icon-192x192.png">
+    
+    <!-- Additional PWA meta tags -->
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="application-name" content="Tourguide">
+    <meta name="msapplication-starturl" content="/">
+    <meta name="msapplication-config" content="browserconfig.xml">
+</head>
+<body>
+
+    <div class="container">
+        <div class="header">
+            <h1>Mark</h1>
+            <a href="profiel.html"><div class="profile-pic">
+                <i class="fa-regular fa-circle-user" style="color: #ffffff;"></i>
+            </div></a>
+        </div>
+        
+        <div class="section">
+            <div class="card">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+                    <h2 style="margin: 0; font-size: 1.2em; font-weight: 600;" data-translate="leaderboard">Leaderbord</h2>
+                    <span style="font-size: 0.9em; color: var(--grey);" data-translate="january">Januari</span>
+                </div>
+                <table class="leaderboard-table">
+                    <tr>
+                        <td>1.</td>
+                        <td>Mark van der Brugghen</td>
+                        <td>1849 KM</td>
+                    </tr>
+                    <tr>
+                        <td>2.</td>
+                        <td>Boaz de Haan</td>
+                        <td>1637 KM</td>
+                    </tr>
+                    <tr>
+                        <td>3.</td>
+                        <td>Piet Kloppendeklop</td>
+                        <td>1163 KM</td>
+                    </tr>
+                    <tr>
+                        <td>4.</td>
+                        <td>Gerard Landbouwploeg</td>
+                        <td>887 KM</td>
+                    </tr>
+                    <tr>
+                        <td>5.</td>
+                        <td>Lange woeste willen</td>
+                        <td>4 KM</td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2 class="section-title" data-translate="statistics">Statistieken</h2>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <h2>736</h2>
+                    <p data-translate="kmWalked">KM Gelopen</p>
+                </div>
+                <div class="stat-card">
+                    <h2>8</h2>
+                    <p data-translate="routesWalked">Routes gelopen</p>
+                </div>
+                <div class="stat-card">
+                    <h2>1547</h2>
+                    <p data-translate="caloriesBurned">Kcal verbrand</p>
+                </div>
+                <div class="stat-card">
+                    <h2>26</h2>
+                    <p data-translate="hoursWalked">Uren gewandeld</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2 class="section-title" data-translate="preferences">Voorkeuren</h2>
+            <div class="card">
+                <div class="preference-item">
+                    <p data-translate="leaderboard">Leaderbord</p>
+                    <label class="toggle-switch">
+                        <input type="checkbox" checked>
+                        <span class="slider"></span>
+                    </label>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2 class="section-title" data-translate="walkingHistory">Wandelhistorie</h2>
+            <div class="card">
+                <div class="history-item">
+                    <p data-translate="history">Historie</p>
+                    <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><line x1='5' y1='12' x2='19' y2='12'></line><polyline points='12 5 19 12 12 19'></polyline></svg>" alt="Ga naar" class="arrow-icon" style="width: 20px; height: 20px;">
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <nav class="navbar">
+        <a href="index.html" class="navbar-item">
+            <i class="fa-solid fa-house"></i>
+        </a>
+        <a href="Wandeltochten/wandeltochtenLijst.html" class="navbar-item">
+            <i class="fa-solid fa-person-walking"></i>
+        </a>
+        <a href="profiel.html" class="navbar-item">
+             <i class="fa-regular fa-circle-user"></i>
+        </a>
+        <a href="settings.html" class="navbar-item">
+            <i class="fa-solid fa-gear"></i>
+        </a>
+    </nav>
+    
+    <!-- Import language script -->
+    <script src="../language/language.js"></script>
+
+    <!-- Import your script -->
+    <script type="module" src="../js/app.js"></script>
+
+    <!-- Import your Service Worker -->
+    <script src="../js/script.js"></script>
+
+    <!-- Firebase init verwijderd; centraal geregeld via js/firebase-config.js en app.js -->
+</body>
+</html>

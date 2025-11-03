@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-translate="walkingTours.tourName">Wandeltochtnaam</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Import CSS Icons -->
+    <script src="https://kit.fontawesome.com/24996a8ebc.js" crossorigin="anonymous"></script>
+    <!-- Import Custom CSS-->
+    <link rel="stylesheet" type="text/css" href="../../css/wandeltochtInformatie.css">
+    
+    <!-- PWA Manifest -->
+    <link rel="manifest" href="../../manifest.json">
+    
+    <!-- Theme colors -->
+    <meta name="theme-color" content="#3A2F6B">
+    <meta name="msapplication-TileColor" content="#3A2F6B">
+    
+    <!-- Apple specific meta tags -->
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Tourguide">
+    <link rel="apple-touch-icon" href="../../icons/icon-192x192.png">
+    <link rel="apple-touch-icon" sizes="192x192" href="../../icons/icon-192x192.png">
+    
+    <!-- Additional PWA meta tags -->
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="application-name" content="Tourguide">
+    <meta name="msapplication-starturl" content="/">
+    <meta name="msapplication-config" content="browserconfig.xml">
+</head>
+<body>
+
+    <div class="container" id="location-info-container">
+        <!-- Locatie informatie wordt hier dynamisch geladen -->
+    </div>
+
+    <nav class="navbar">
+        <a href="../index.html" class="navbar-item">
+            <i class="fa-solid fa-house"></i>
+        </a>
+        <a href="wandeltochtenLijst.html" class="navbar-item">
+            <i class="fa-solid fa-person-walking"></i>
+        </a>
+        <a href="../profiel.html" class="navbar-item">
+             <i class="fa-regular fa-circle-user"></i>
+        </a>
+        <a href="../settings.html" class="navbar-item">
+            <i class="fa-solid fa-gear"></i>
+        </a>
+    </nav>
+    
+    <!-- Import language script -->
+    <script src="../../language/language.js"></script>
+
+    <!-- Import your script -->
+    <script type="module" src="../../js/app.js"></script>
+
+    <!-- Verwijderd inline Firebase init; app.js handelt Firebase af -->
+</body>
+</html>

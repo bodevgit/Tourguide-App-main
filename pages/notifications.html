@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meldingen</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://kit.fontawesome.com/24996a8ebc.js" crossorigin="anonymous"></script>
+    <link rel="stylesheet" type="text/css" href="../css/settings.css">
+    <link rel="stylesheet" type="text/css" href="../css/profiel.css">
+    <style>
+        .section { padding: 12px 0; border-top: 1px solid var(--light-grey); }
+        .section:first-of-type { border-top: none; }
+        .status { font-size: 0.9em; opacity: 0.9; margin-top: 6px; }
+        .menu-item .right { margin-left: auto; display: flex; align-items: center; gap: 12px; }
+        .hint { font-size: 0.85em; opacity: 0.8; margin-top: 8px; }
+    </style>
+    <meta name="theme-color" content="#6C63FF">
+    <meta name="msapplication-TileColor" content="#6C63FF">
+    <meta name="msapplication-navbutton-color" content="#6C63FF">
+    <meta name="apple-mobile-web-app-status-bar-style" content="#6C63FF">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="logo">
+                <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><line x1='6' y1='10' x2='6' y2='19'></line><line x1='12' y1='6' x2='12' y2='19'></line><line x1='18' y1='14' x2='18' y2='19'></line></svg>" alt="Logo" style="width: 30px; height: 30px;">
+            </div>
+            <div class="user-info">
+                <h1>Meldingen</h1>
+                <p>Beheer je notificatievoorkeuren</p>
+            </div>
+            <a href="profiel.html"><div class="profile-pic">
+                <i class="fa-regular fa-circle-user" style="color: #ffffff;"></i>
+            </div></a>
+        </div>
+
+        <div class="section" style="border-top:none;">
+            <div class="info-row"><strong>Status</strong> <span id="permissionStatus">-</span></div>
+            <p class="hint">Sta meldingen toe om alerts op je telefoon te ontvangen.</p>
+        </div>
+
+        <a href="#" class="menu-item" id="toggleNotifications">
+            <i class="fa-solid fa-bell"></i>
+            <span class="menu-text">Meldingen toestaan</span>
+            <div class="right">
+                <label class="toggle-switch">
+                    <input type="checkbox" id="notificationsEnabled">
+                    <span class="slider"></span>
+                </label>
+            </div>
+        </a>
+
+        <!-- Enkel globale meldingentoggle gewenst -->
+
+        <div class="section">
+            <div class="actions">
+                <button id="testNotification" class="btn secondary"><i class="fa-solid fa-paper-plane"></i> Testmelding</button>
+            </div>
+            <div id="notifMessage" class="message"></div>
+        </div>
+    </div>
+
+    <nav class="navbar">
+        <a href="index.html" class="navbar-item">
+            <i class="fa-solid fa-house"></i>
+        </a>
+        <a href="Wandeltochten/wandeltochtenLijst.html" class="navbar-item">
+            <i class="fa-solid fa-person-walking"></i>
+        </a>
+        <a href="profiel.html" class="navbar-item">
+             <i class="fa-regular fa-circle-user"></i>
+        </a>
+        <a href="settings.html" class="navbar-item">
+            <i class="fa-solid fa-gear"></i>
+        </a>
+    </nav>
+
+    <script src="../language/language.js"></script>
+    <script type="module" src="../js/notifications.js"></script>
+</body>
+</html>

@@ -1,0 +1,21 @@
+{
+    "name": "Tourguide App",
+    "short_name": "Tourguide",
+    "start_url": "pages/index.html",
+    "display": "fullscreen",
+    "background_color": "#E3EAF7",
+    "theme_color": "#3A2F6B",
+    "description": "Een wandeltochten app van gemeente Rotterdam.",
+    "icons": [
+        {
+            "src": "icons/icon-192x192.png",
+            "sizes": "192x192",
+            "type": "image/png"
+        },
+        {
+            "src": "icons/icon-512x512.png",
+            "sizes": "512x512",
+            "type": "image/png"
+        }
+    ]
+}

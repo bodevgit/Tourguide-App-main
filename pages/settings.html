@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-translate="settings">Instellingen</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Import CSS Icons -->
+    <script src="https://kit.fontawesome.com/24996a8ebc.js" crossorigin="anonymous"></script>
+    <!-- Import Custom CSS-->
+    <link rel="stylesheet" type="text/css" href="../css/settings.css">
+    
+    <!-- PWA Manifest -->
+    <link rel="manifest" href="../manifest.json">
+    
+    <!-- Theme colors -->
+    <meta name="theme-color" content="#3A2F6B">
+    <meta name="msapplication-TileColor" content="#3A2F6B">
+    
+    <!-- Apple specific meta tags -->
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Tourguide">
+    <link rel="apple-touch-icon" href="../icons/icon-192x192.png">
+    <link rel="apple-touch-icon" sizes="192x192" href="../icons/icon-192x192.png">
+    
+    <!-- Additional PWA meta tags -->
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="application-name" content="Tourguide">
+    <meta name="msapplication-starturl" content="/">
+    <meta name="msapplication-config" content="browserconfig.xml">
+</head>
+<body>
+
+    <div class="container">
+        <div class="header">
+            <div class="logo">
+                <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><line x1='6' y1='10' x2='6' y2='19'></line><line x1='12' y1='6' x2='12' y2='19'></line><line x1='18' y1='2' x2='18' y2='19'></line></svg>" alt="Logo" style="width: 30px; height: 30px;">
+            </div>
+            <div class="user-info">
+                <h1 data-translate="greeting">Hi Mark</h1>
+                <p data-translate="welcome">Leuk je weer te zien!</p>
+            </div>
+            <a href="profiel.html"><div class="profile-pic">
+                <i class="fa-regular fa-circle-user" style="color: #ffffff;"></i>
+            </div></a>
+        </div>
+
+        <a href="account.html" class="menu-item">
+            <i class="fa-regular fa-circle-user" style="color: #ffffff;"></i>
+            <span class="menu-text" data-translate="account">Account</span>
+            <i class="fa-solid fa-arrow-right"></i>
+        </a>
+
+        <a href="notifications.html" class="menu-item">
+            <i class="fa-solid fa-bell"></i>
+            <span class="menu-text" data-translate="notifications">Meldingen</span>
+            <i class="fa-solid fa-arrow-right"></i>
+        </a>
+
+        <a href="#" class="menu-item">
+            <i class="fa-solid fa-location-dot"></i>
+            <span class="menu-text" data-translate="map">Kaart</span>
+            <i class="fa-solid fa-arrow-right"></i>
+        </a>
+        
+        <a href="weer.html" class="menu-item">
+            <i class="fa-solid fa-cloud"></i>
+            <span class="menu-text" data-translate="weather">Weer</span>
+            <i class="fa-solid fa-arrow-right"></i>
+        </a>
+        
+        <div class="menu-item language-selector">
+            <i class="fa-solid fa-language"></i>
+            <span class="menu-text" data-translate="language">Taal</span>
+            <select id="languageSelect" class="language-dropdown">
+                <option value="nl" data-translate="dutch">Nederlands</option>
+                <option value="en" data-translate="english">English</option>
+                <option value="de" data-translate="german">Deutsch</option>
+            </select>
+        </div>
+
+    </div>
+
+    <nav class="navbar">
+        <a href="index.html" class="navbar-item">
+            <i class="fa-solid fa-house"></i>
+        </a>
+        <a href="Wandeltochten/wandeltochtenLijst.html" class="navbar-item">
+            <i class="fa-solid fa-person-walking"></i>
+        </a>
+        <a href="profiel.html" class="navbar-item">
+             <i class="fa-regular fa-circle-user"></i>
+        </a>
+        <a href="settings.html" class="navbar-item">
+            <i class="fa-solid fa-gear"></i>
+        </a>
+    </nav>
+    
+    <!-- Import language script -->
+    <script src="../language/language.js"></script>
+
+    <!-- Import your script -->
+    <script type="module" src="../js/app.js"></script>
+
+    <!-- Import your Service Worker -->
+    <script src="../js/script.js"></script>
+
+    <!-- Firebase SDK -->
+    <script type="module">
+        // Import the functions you need from the SDKs you need
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/12.3.0/firebase-app.js";
+        // TODO: Add SDKs for Firebase products that you want to use
+        // https://firebase.google.com/docs/web/setup#available-libraries
+
+        // Your web app's Firebase configuration
+        const firebaseConfig = {
+            apiKey: "AIzaSyCfjUM14mqiiz-9jQF5YLHb8kshpT-L-nE",
+            authDomain: "tourguideapp-fc322.firebaseapp.com",
+            projectId: "tourguideapp-fc322",
+            storageBucket: "tourguideapp-fc322.firebasestorage.app",
+            messagingSenderId: "216541270859",
+            appId: "1:216541270859:web:ee30d05f820da9268bcece"
+        };
+
+        // Initialize Firebase
+        const app = initializeApp(firebaseConfig);
+    </script>
+</body>
+</html>
